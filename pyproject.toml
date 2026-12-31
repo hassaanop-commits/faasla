@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faasla"
+version = "0.1.0"
+description = "Restore the spaces Urdu writers drop between words: joiner-aware candidate cuts, a trainable bigram model, corpus scan and benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Muhammad Hassaan" }]
+keywords = ["urdu", "nlp", "word-segmentation", "tokenization", "text-normalization", "low-resource"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Urdu",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+faasla = "faasla.cli:main"
+
+[tool.setuptools]
+packages = ["faasla", "faasla.data"]
+
+[tool.setuptools.package-data]
+"faasla.data" = ["ur_full.txt", "NOTICE.md"]
